@@ -1,0 +1,1394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>your space ✦</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #090910;
+  --s1: #111118;
+  --s2: #17171f;
+  --s3: #1e1e28;
+  --border: #21212d;
+  --accent: #a78bfa;
+  --pink: #f0a3c0;
+  --green: #6ee7b7;
+  --orange: #fbbf24;
+  --text: #e2deff;
+  --sub: #9090b8;
+  --muted: #5a5a7a;
+  --faint: #28283a;
+  --danger: #f87171;
+  --serif: 'Instrument Serif', serif;
+  --mono: 'DM Mono', monospace;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--mono);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* subtle noise */
+body::after {
+  content: '';
+  position: fixed; inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none; z-index: 9998; opacity: 0.5;
+}
+
+/* ── PAGES ── */
+.page { display: none; padding: 28px 18px 88px; max-width: 540px; margin: 0 auto; animation: up .2s ease; }
+.page.on { display: block; }
+@keyframes up { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+/* ── NAV ── */
+nav {
+  position: fixed; bottom: 0; left: 0; right: 0;
+  background: rgba(9,9,16,.96); backdrop-filter: blur(16px);
+  border-top: 1px solid var(--border);
+  display: flex; z-index: 100; padding: 0 6px;
+}
+nav button {
+  flex: 1; background: none; border: none;
+  color: var(--muted); font-family: var(--mono);
+  font-size: 8px; letter-spacing: 1.5px; text-transform: uppercase;
+  padding: 10px 2px 13px; cursor: pointer;
+  display: flex; flex-direction: column; align-items: center; gap: 5px;
+  transition: color .15s;
+}
+nav button .ic { font-size: 17px; }
+nav button.on { color: var(--accent); }
+
+/* ── TYPE ── */
+.label { font-size: 9px; letter-spacing: 3px; text-transform: uppercase; color: var(--muted); }
+h1 { font-family: var(--serif); font-size: 26px; font-weight: 400; line-height: 1.25; margin: 6px 0 22px; }
+h2 { font-family: var(--serif); font-size: 20px; font-weight: 400; }
+
+/* ── CARDS ── */
+.card { background: var(--s1); border: 1px solid var(--border); border-radius: 16px; padding: 18px; margin-bottom: 12px; }
+.card-l { border-left: 3px solid var(--accent); }
+
+/* ── BUTTONS ── */
+.btn {
+  background: var(--s2); border: 1px solid var(--border);
+  color: var(--sub); font-family: var(--mono);
+  font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase;
+  padding: 9px 18px; border-radius: 10px; cursor: pointer; transition: all .15s;
+}
+.btn:hover { border-color: var(--accent); color: var(--accent); }
+.btn-sm { padding: 5px 10px; font-size: 9px; border-radius: 8px; }
+.btn-xs { padding: 3px 8px; font-size: 8px; border-radius: 6px; }
+.btn-ghost { background: transparent; border-color: transparent; color: var(--muted); }
+.btn-ghost:hover { color: var(--danger); border-color: transparent; }
+.btn-p {
+  background: linear-gradient(135deg, #5b3fd4, #a78bfa);
+  border: none; color: #fff; font-family: var(--mono);
+  font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase;
+  padding: 13px 22px; border-radius: 12px; cursor: pointer;
+  box-shadow: 0 4px 24px rgba(91,63,212,.35); transition: all .15s;
+}
+.btn-p:hover { transform: translateY(-1px); box-shadow: 0 6px 28px rgba(91,63,212,.5); }
+
+/* ── INPUTS ── */
+input, textarea {
+  background: var(--s2); border: 1px solid var(--border);
+  color: var(--text); font-family: var(--mono); font-size: 13px;
+  border-radius: 10px; padding: 10px 14px; outline: none; width: 100%;
+  transition: border-color .2s; caret-color: var(--accent); line-height: 1.7;
+}
+input:focus, textarea:focus { border-color: var(--faint); }
+textarea { resize: vertical; }
+::placeholder { color: var(--faint); }
+
+/* ── PROGRESS ── */
+.bar { height: 3px; background: var(--s3); border-radius: 99px; overflow: hidden; }
+.bar-fill { height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--accent), var(--pink)); transition: width .4s ease; }
+.bar-fill.done { background: var(--green); }
+
+/* ── MOOD ── */
+.mood-row { display: flex; gap: 6px; }
+.mood-btn {
+  flex: 1; background: var(--s2); border: 1px solid transparent;
+  border-radius: 10px; padding: 8px 4px; cursor: pointer;
+  font-size: 19px; text-align: center; transition: all .15s;
+}
+.mood-btn.on { background: var(--s3); border-color: var(--accent); transform: scale(1.1); }
+
+/* ── TASK ITEM ── */
+.task {
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 14px; background: var(--s1);
+  border-radius: 10px; margin-bottom: 6px;
+  border-left: 3px solid transparent; transition: opacity .2s;
+}
+.task.done { opacity: .35; }
+.task.p-h { border-left-color: var(--danger); }
+.task.p-m { border-left-color: var(--accent); }
+.task.p-l { border-left-color: var(--green); }
+.check {
+  width: 18px; height: 18px; border-radius: 5px;
+  border: 1.5px solid var(--faint); background: transparent;
+  cursor: pointer; flex-shrink: 0; font-size: 10px; color: var(--bg);
+  display: flex; align-items: center; justify-content: center; transition: all .15s;
+}
+.check.on { background: var(--green); border-color: var(--green); }
+
+/* ── IDEA TAGS ── */
+.tag { display: inline-block; font-size: 9px; letter-spacing: 1px; padding: 2px 9px; border-radius: 99px; margin-bottom: 8px; }
+.t-copy { background: rgba(167,139,250,.12); color: var(--accent); }
+.t-visual { background: rgba(240,163,192,.12); color: var(--pink); }
+.t-strategy { background: rgba(110,231,183,.12); color: var(--green); }
+.t-social { background: rgba(251,191,36,.12); color: var(--orange); }
+.t-random { background: rgba(90,90,122,.15); color: var(--sub); }
+
+/* ── JOURNAL ── */
+.j-entry { border-left: 2px solid var(--faint); padding-left: 16px; margin-bottom: 24px; }
+.j-date { font-size: 10px; color: var(--muted); letter-spacing: 2px; margin-bottom: 6px; }
+
+/* ── TIMER ── */
+.timer-wrap { position: relative; width: 144px; height: 144px; margin: 0 auto 28px; }
+.timer-num {
+  position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
+  font-size: 28px; letter-spacing: 1px; font-family: var(--mono);
+}
+
+/* ── MONEY ── */
+.spend { display: flex; align-items: center; gap: 10px; padding: 10px 14px; background: var(--s1); border-radius: 10px; margin-bottom: 6px; border-left: 3px solid var(--faint); }
+
+/* ── FLASH ── */
+#flash {
+  position: fixed; top: 20px; right: 20px;
+  background: var(--s1); border: 1px solid var(--green); color: var(--green);
+  font-size: 10px; letter-spacing: 2px; padding: 8px 16px;
+  border-radius: 8px; z-index: 9999; display: none;
+  animation: slideIn .2s ease;
+}
+@keyframes slideIn { from { opacity:0; transform: translateY(-6px); } to { opacity:1; transform:translateY(0); } }
+
+/* ── UTILS ── */
+.row { display: flex; gap: 8px; align-items: center; }
+.wrap { flex-wrap: wrap; }
+.between { justify-content: space-between; }
+.center { text-align: center; }
+.italic { font-style: italic; }
+.serif { font-family: var(--serif); }
+.small { font-size: 11px; }
+.muted { color: var(--muted); }
+.sub { color: var(--sub); }
+.mt4 { margin-top: 4px; }
+.mt8 { margin-top: 8px; }
+.mt12 { margin-top: 12px; }
+.mt16 { margin-top: 16px; }
+.mt24 { margin-top: 24px; }
+.mb4 { margin-bottom: 4px; }
+.mb8 { margin-bottom: 8px; }
+.mb12 { margin-bottom: 12px; }
+.mb16 { margin-bottom: 16px; }
+.mb24 { margin-bottom: 24px; }
+.w100 { width: 100%; }
+hr { border: none; border-top: 1px solid var(--border); margin: 14px 0; }
+
+::-webkit-scrollbar { width: 3px; }
+::-webkit-scrollbar-thumb { background: var(--faint); border-radius: 99px; }
+
+/* ── MORNING RITUAL OVERLAY ── */
+#morning-overlay {
+  position: fixed; inset: 0; background: var(--bg);
+  z-index: 9990; display: flex; align-items: center; justify-content: center;
+  padding: 32px 24px; animation: up .3s ease;
+}
+#morning-overlay.hidden { display: none; }
+.morning-inner { max-width: 400px; width: 100%; }
+
+/* ── INTENTION TOAST ── */
+#intention-bar {
+  position: fixed; top: 0; left: 0; right: 0;
+  background: var(--s1); border-bottom: 1px solid var(--border);
+  padding: 8px 16px; z-index: 200; display: none;
+  justify-content: space-between; align-items: center;
+  animation: slideDown .2s ease;
+}
+@keyframes slideDown { from { transform: translateY(-100%); } to { transform: translateY(0); } }
+#intention-bar.on { display: flex; }
+.intention-text { font-size: 10px; color: var(--sub); letter-spacing: 1px; flex: 1; }
+.intention-text span { color: var(--accent); }
+</style>
+</head>
+<body>
+
+<div id="flash"></div>
+
+<!-- ══════════════════════════════════════════════
+     MORNING RITUAL OVERLAY
+══════════════════════════════════════════════ -->
+<div id="morning-overlay" class="hidden">
+  <div class="morning-inner">
+    <div id="mr-step1">
+      <div class="label mb8">good morning ✦</div>
+      <h1 class="serif" id="mr-date" style="margin-bottom:8px"></h1>
+      <p class="small sub mb24" style="line-height:1.9">before anything else —<br>one moment for yourself.</p>
+
+      <div class="card mb12" style="border-left:3px solid var(--accent)">
+        <div class="label mb8">how are you actually feeling?</div>
+        <div class="mood-row" id="mr-mood-row">
+          <button class="mood-btn" data-mi="0">🔥</button>
+          <button class="mood-btn" data-mi="1">😤</button>
+          <button class="mood-btn" data-mi="2">😐</button>
+          <button class="mood-btn" data-mi="3">😴</button>
+          <button class="mood-btn" data-mi="4">🌀</button>
+        </div>
+        <div id="mr-mood-lbl" class="small sub mt8 center" style="min-height:16px;letter-spacing:1px"></div>
+      </div>
+
+      <div class="card mb16">
+        <div class="label mb8">one thing you want to feel by end of today</div>
+        <input id="mr-feel" placeholder="e.g. calm, accomplished, creative, present...">
+        <p class="small muted mt8" style="line-height:1.7">not a goal. not a task. just a feeling.</p>
+      </div>
+
+      <button class="btn-p w100" style="padding:15px" onclick="mrNext()">continue →</button>
+      <button class="btn btn-ghost w100 mt8" style="font-size:9px;color:var(--muted)" onclick="mrSkip()">skip morning ritual</button>
+    </div>
+
+    <div id="mr-step2" style="display:none">
+      <div class="label mb16">one thing. that's it.</div>
+      <h2 class="serif mb8" style="line-height:1.4">what's the one thing that<br>would make today feel worthwhile?</h2>
+      <p class="small muted mb20" style="line-height:1.8">not your whole to-do list. just one thing. if you only do this, the day wasn't wasted.</p>
+
+      <div class="card mb16" style="border-left:3px solid var(--green)">
+        <input id="mr-one" placeholder="e.g. finish the brief, reply to that email, do one sketch...">
+      </div>
+
+      <button class="btn-p w100" style="padding:15px" onclick="mrDone()">start my day →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     INTENTION BAR (persists across pages)
+══════════════════════════════════════════════ -->
+<div id="intention-bar">
+  <div class="intention-text" id="intention-txt"></div>
+  <button class="btn btn-xs" style="flex-shrink:0;margin-left:12px" onclick="updateIntention()">update</button>
+  <button class="btn btn-ghost btn-xs" style="flex-shrink:0" onclick="dismissIntention()">×</button>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     HOME
+══════════════════════════════════════════════ -->
+<div id="p-home" class="page on">
+  <div class="label">today</div>
+  <h1 id="home-date"></h1>
+
+  <!-- energy check -->
+  <div class="card mb12">
+    <div class="label mb8">how's your energy right now?</div>
+    <div class="mood-row" id="mood-row">
+      <button class="mood-btn" data-i="0">🔥</button>
+      <button class="mood-btn" data-i="1">😤</button>
+      <button class="mood-btn" data-i="2">😐</button>
+      <button class="mood-btn" data-i="3">😴</button>
+      <button class="mood-btn" data-i="4">🌀</button>
+    </div>
+    <div id="mood-lbl" class="small sub mt8 center" style="min-height:16px;letter-spacing:1px"></div>
+  </div>
+
+  <!-- quick capture — lowest friction entry point -->
+  <div class="card card-l mb12">
+    <div class="label mb8">quick capture ⚡</div>
+    <div class="row mb8">
+      <input id="qc-in" placeholder="dump anything here — task, idea, thought..." style="flex:1">
+      <button class="btn btn-sm" onclick="quickCapture()">→</button>
+    </div>
+    <div class="row wrap" style="gap:5px">
+      <button class="btn btn-sm btn-xs" id="qc-task" onclick="setQC('task')" style="border-color:var(--accent);color:var(--accent)">task</button>
+      <button class="btn btn-sm btn-xs" id="qc-idea" onclick="setQC('idea')">idea</button>
+      <button class="btn btn-sm btn-xs" id="qc-note" onclick="setQC('note')">note</button>
+    </div>
+  </div>
+
+  <!-- snapshot — visual progress reduces time blindness -->
+  <div class="card mb12">
+    <div class="label mb12">today at a glance</div>
+    <div class="row between mb4">
+      <span class="small sub">tasks</span>
+      <span class="small" id="snap-t">—</span>
+    </div>
+    <div class="bar mb12"><div class="bar-fill" id="snap-bar" style="width:0%"></div></div>
+    <div class="row between mb4">
+      <span class="small muted">💡 ideas stored</span>
+      <span class="small" id="snap-i">0</span>
+    </div>
+    <div class="row between">
+      <span class="small muted">📓 journal entries</span>
+      <span class="small" id="snap-j">0</span>
+    </div>
+  </div>
+
+  <button class="btn-p w100 mt4" style="padding:16px" onclick="go('session')">✦ start a creative session</button>
+
+  <!-- no-guilt message — critical for ADHD -->
+  <p class="small muted center mt16 italic">nothing here is mandatory. open it when it feels right.</p>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     TASKS
+══════════════════════════════════════════════ -->
+<div id="p-tasks" class="page">
+  <div class="label">tasks</div>
+  <h1>what needs doing today?</h1>
+
+  <div class="card mb16">
+    <input id="t-in" placeholder="add a task..." onkeydown="if(event.key==='Enter')addTask()">
+    <div class="row between mt10 wrap" style="gap:6px">
+      <div class="row" style="gap:5px">
+        <button class="btn btn-xs" id="tp-h" onclick="setTP('h')" style="color:var(--danger)">urgent</button>
+        <button class="btn btn-xs" id="tp-m" onclick="setTP('m')" style="border-color:var(--accent);color:var(--accent)">normal</button>
+        <button class="btn btn-xs" id="tp-l" onclick="setTP('l')" style="color:var(--green)">low key</button>
+      </div>
+      <button class="btn-p" style="padding:7px 16px;font-size:10px" onclick="addTask()">+ add</button>
+    </div>
+  </div>
+
+  <div id="t-progress" style="display:none;margin-bottom:16px">
+    <div class="row between small mb4">
+      <span id="t-prog-txt" class="sub"></span>
+      <span id="t-prog-pct" class="sub"></span>
+    </div>
+    <div class="bar"><div class="bar-fill" id="t-bar" style="width:0%"></div></div>
+  </div>
+
+  <div id="t-list"></div>
+  <p id="t-empty" class="center muted small italic mt24" style="display:none">no tasks yet — add one above or use quick capture on home</p>
+  <button id="t-clear" class="btn btn-ghost btn-sm mt12 w100" style="display:none" onclick="clearDone()">remove completed</button>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     IDEAS
+══════════════════════════════════════════════ -->
+<div id="p-ideas" class="page">
+  <div class="label">idea dump</div>
+  <h1>capture everything 💡</h1>
+  <p class="small sub mb20" style="line-height:1.8">no filter, no judgment — quantity over quality here. the good ones reveal themselves later.</p>
+
+  <div class="card mb12">
+    <textarea id="i-in" placeholder="copy angle, visual concept, strategy insight, random thought — all of it belongs here" rows="3"></textarea>
+    <div class="row between mt10 wrap" style="gap:6px">
+      <div class="row wrap" style="gap:5px">
+        <button class="btn btn-xs t-copy" id="it-copy" onclick="setIT('copy')" style="outline:1px solid var(--accent)">copy</button>
+        <button class="btn btn-xs t-visual" id="it-visual" onclick="setIT('visual')">visual</button>
+        <button class="btn btn-xs t-strategy" id="it-strategy" onclick="setIT('strategy')">strategy</button>
+        <button class="btn btn-xs t-social" id="it-social" onclick="setIT('social')">social</button>
+        <button class="btn btn-xs t-random" id="it-random" onclick="setIT('random')">random</button>
+      </div>
+      <button class="btn-p" style="padding:7px 16px;font-size:10px" onclick="addIdea()">save →</button>
+    </div>
+  </div>
+
+  <!-- filter -->
+  <div class="row wrap mb16" style="gap:5px">
+    <button class="btn btn-xs" id="if-all" onclick="setIF('all')" style="border-color:var(--accent);color:var(--accent)">all</button>
+    <button class="btn btn-xs" id="if-copy" onclick="setIF('copy')">copy</button>
+    <button class="btn btn-xs" id="if-visual" onclick="setIF('visual')">visual</button>
+    <button class="btn btn-xs" id="if-strategy" onclick="setIF('strategy')">strategy</button>
+    <button class="btn btn-xs" id="if-social" onclick="setIF('social')">social</button>
+    <button class="btn btn-xs" id="if-random" onclick="setIF('random')">random</button>
+  </div>
+
+  <div id="i-list"></div>
+  <p id="i-empty" class="center muted small italic mt24" style="display:none">nothing here yet — ideas don't have to be good to be worth saving</p>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     JOURNAL
+══════════════════════════════════════════════ -->
+<div id="p-journal" class="page">
+  <div class="label">journal</div>
+  <h1>your writing space</h1>
+  <p class="small sub mb20" style="line-height:1.8">stream of consciousness, feelings, reflections, overthinking — it all counts. even one line.</p>
+
+  <div class="card mb20">
+    <div class="label mb10">new entry</div>
+    <textarea id="j-in" placeholder="what's on your mind right now?&#10;&#10;no structure needed. write how you actually think." rows="5"></textarea>
+    <div class="row" style="justify-content:flex-end;margin-top:10px">
+      <button class="btn-p" style="padding:9px 20px;font-size:10px" onclick="saveJournal()">save →</button>
+    </div>
+  </div>
+
+  <div id="j-list"></div>
+  <p id="j-empty" class="center muted small italic mt24" style="display:none">no entries yet — even a sentence counts</p>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     SESSION (Body Double)
+══════════════════════════════════════════════ -->
+<div id="p-session" class="page">
+
+  <!-- IDLE -->
+  <div id="bd-idle">
+    <div class="label">body double session</div>
+    <h1>let's work together.</h1>
+    <p class="small sub mb24" style="line-height:1.9">
+      25 minutes. I'll be here the whole time.<br>
+      A spark to get you started. A check-in halfway.<br>
+      No output required — just showing up is enough.
+    </p>
+
+    <!-- research-backed: external structure reduces task initiation barrier -->
+    <div class="label mb8">spark category</div>
+    <div class="row wrap mb16" style="gap:5px">
+      <button class="btn btn-xs" id="sc-all" onclick="setSC('all')" style="border-color:var(--accent);color:var(--accent)">all</button>
+      <button class="btn btn-xs" id="sc-copy" onclick="setSC('copy')">copy</button>
+      <button class="btn btn-xs" id="sc-social" onclick="setSC('social')">social</button>
+      <button class="btn btn-xs" id="sc-visual" onclick="setSC('visual')">visual</button>
+      <button class="btn btn-xs" id="sc-strategy" onclick="setSC('strategy')">strategy</button>
+    </div>
+
+    <div class="card card-l mb12">
+      <div class="label mb10">your spark</div>
+      <div id="bd-spark" class="serif italic mb4" style="font-size:17px;line-height:1.8;color:var(--accent);min-height:54px"></div>
+    </div>
+
+    <div class="card mb16" style="border-color:var(--faint)">
+      <div class="label mb8">what counts as a win today?</div>
+      <input id="bd-goal" placeholder="e.g. just open the brief and read it (optional)">
+      <p class="small muted mt8" style="line-height:1.7">
+        ADHD brains need micro-wins. Setting a tiny, specific intention before starting dramatically improves task completion.
+      </p>
+    </div>
+
+    <button class="btn-p w100 mb8" style="padding:16px" onclick="bdStart()">start session ✦</button>
+    <button class="btn w100" onclick="newSpark()" style="color:var(--muted);font-size:10px">different spark →</button>
+  </div>
+
+  <!-- RUNNING -->
+  <div id="bd-run" style="display:none">
+    <div class="label center mb24">session in progress</div>
+
+    <div class="timer-wrap">
+      <svg style="transform:rotate(-90deg)" width="144" height="144">
+        <circle cx="72" cy="72" r="58" fill="none" stroke="var(--s3)" stroke-width="7"/>
+        <circle id="t-arc" cx="72" cy="72" r="58" fill="none"
+          stroke="url(#tg)" stroke-width="7"
+          stroke-dasharray="364.4" stroke-dashoffset="364.4"
+          stroke-linecap="round" style="transition:stroke-dashoffset 1s linear"/>
+        <defs>
+          <linearGradient id="tg" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#5b3fd4"/>
+            <stop offset="100%" stop-color="#f0a3c0"/>
+          </linearGradient>
+        </defs>
+      </svg>
+      <div class="timer-num" id="t-num">25:00</div>
+    </div>
+
+    <div id="bd-run-goal" class="card center mb16" style="display:none">
+      <div class="label mb4">your intention</div>
+      <div class="serif italic sub" id="bd-goal-show" style="font-size:15px;line-height:1.7"></div>
+    </div>
+
+    <div class="center mb16">
+      <div class="serif italic muted" id="bd-run-spark" style="font-size:14px;max-width:320px;margin:0 auto;line-height:1.8"></div>
+    </div>
+
+    <div id="bd-checkin" class="card" style="display:none">
+      <div class="label mb8">halfway check-in ✓</div>
+      <p id="bd-cin-msg" class="small sub mb12" style="line-height:1.8"></p>
+      <button class="btn-p w100 mb8" style="padding:12px;font-size:10px" onclick="bdResume()">keep going →</button>
+      <button class="btn w100" onclick="bdEnd()" style="color:var(--muted);font-size:10px">wrap up now</button>
+    </div>
+
+    <div class="center mt16">
+      <button class="btn btn-ghost btn-sm" onclick="bdEnd()">end session early</button>
+    </div>
+  </div>
+
+  <!-- DONE -->
+  <div id="bd-done" style="display:none;text-align:center">
+    <div style="font-size:52px;margin-bottom:16px">✦</div>
+    <div class="label mb12">session complete</div>
+    <h2 class="serif mb20">you showed up.</h2>
+    <div id="bd-close" class="card serif italic mb12" style="font-size:15px;line-height:1.9;color:var(--accent);text-align:left"></div>
+    <div id="bd-affm" class="card small sub mb24" style="line-height:1.8;text-align:left"></div>
+
+    <!-- capture what came up -->
+    <div class="card mb16" style="text-align:left">
+      <div class="label mb8">anything worth capturing?</div>
+      <textarea id="bd-capture" placeholder="ideas, thoughts, breakthroughs from this session..." rows="3"></textarea>
+      <button class="btn btn-sm mt8" onclick="saveBDCapture()">save to ideas →</button>
+    </div>
+
+    <button class="btn-p w100" style="padding:14px" onclick="bdReset()">new session</button>
+  </div>
+
+</div>
+
+<!-- ══════════════════════════════════════════════
+     MONEY
+══════════════════════════════════════════════ -->
+<div id="p-money" class="page">
+  <div class="label">finances</div>
+  <h1>where's it going?</h1>
+  <p class="small sub mb20" style="line-height:1.8">log when you remember. no pressure to be perfect — imperfect data is still useful data.</p>
+
+  <!-- sub-tabs -->
+  <div class="row mb20" style="background:var(--s1);border-radius:10px;padding:4px;gap:3px">
+    <button class="btn w100" id="mv-log" onclick="setMV('log')" style="background:var(--s2);color:var(--text);font-size:9px;padding:8px 0">📋 log</button>
+    <button class="btn w100" id="mv-budget" onclick="setMV('budget')" style="font-size:9px;padding:8px 0;color:var(--muted)">🎯 budget</button>
+    <button class="btn w100" id="mv-pattern" onclick="setMV('pattern')" style="font-size:9px;padding:8px 0;color:var(--muted)">🧠 pattern</button>
+  </div>
+
+  <!-- LOG -->
+  <div id="mv-log-v">
+    <div class="card mb12">
+      <div class="label mb10">log a spend</div>
+      <input id="m-amt" placeholder="amount (e.g. 45000)" class="mb8">
+      <input id="m-note" placeholder="what for? (optional)" class="mb10">
+      <div class="row wrap mb10" style="gap:5px" id="m-cats"></div>
+      <div class="row mb12" style="gap:6px;align-items:center">
+        <span class="small muted">mood:</span>
+        <button class="mood-btn" data-mi="0" style="padding:3px 7px;font-size:16px;flex:none">🔥</button>
+        <button class="mood-btn" data-mi="1" style="padding:3px 7px;font-size:16px;flex:none">😤</button>
+        <button class="mood-btn" data-mi="2" style="padding:3px 7px;font-size:16px;flex:none;border-color:var(--accent)" class="on">😐</button>
+        <button class="mood-btn" data-mi="3" style="padding:3px 7px;font-size:16px;flex:none">😴</button>
+        <button class="mood-btn" data-mi="4" style="padding:3px 7px;font-size:16px;flex:none">🌀</button>
+      </div>
+      <button class="btn-p w100" style="padding:12px;font-size:10px" onclick="addSpend()">log it →</button>
+    </div>
+
+    <div class="card mb12 row between" style="align-items:baseline">
+      <span class="label">this month</span>
+      <span class="serif" style="font-size:20px;color:var(--accent)" id="m-total">Rp 0</span>
+    </div>
+
+    <div id="m-list"></div>
+    <p id="m-empty" class="center muted small italic mt16" style="display:none">no entries yet — log your first spend above</p>
+  </div>
+
+  <!-- BUDGET -->
+  <div id="mv-budget-v" style="display:none">
+    <div class="card mb8">
+      <div class="row between mb16">
+        <span class="label">monthly limits</span>
+        <button class="btn btn-xs" id="b-edit-btn" onclick="toggleBEdit()" style="color:var(--accent);border-color:var(--accent)">edit</button>
+      </div>
+      <div id="b-cats"></div>
+      <button id="b-save-btn" class="btn-p w100 mt12" style="padding:11px;font-size:10px;display:none" onclick="saveBudget()">save budget →</button>
+    </div>
+    <p class="small muted" style="line-height:1.8">tip: even rough limits help you notice patterns. you don't have to stick to them perfectly.</p>
+  </div>
+
+  <!-- PATTERN -->
+  <div id="mv-pattern-v" style="display:none">
+    <div class="card mb12">
+      <div class="label mb16">mood × spending</div>
+      <p class="small muted mb16" style="line-height:1.8">ADHD brains are more vulnerable to impulse spending during certain emotional states. here's yours:</p>
+      <div id="p-mood-chart"></div>
+    </div>
+    <div class="card">
+      <div class="label mb12">by category — this month</div>
+      <div id="p-cat-chart"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     NAV
+══════════════════════════════════════════════ -->
+<nav>
+  <button class="on" id="nav-home" onclick="go('home')"><span class="ic">◈</span>home</button>
+  <button id="nav-tasks" onclick="go('tasks')"><span class="ic">□</span>tasks</button>
+  <button id="nav-ideas" onclick="go('ideas')"><span class="ic">◇</span>ideas</button>
+  <button id="nav-journal" onclick="go('journal')"><span class="ic">≡</span>journal</button>
+  <button id="nav-session" onclick="go('session')"><span class="ic">✦</span>session</button>
+  <button id="nav-money" onclick="go('money')"><span class="ic">¥</span>money</button>
+</nav>
+
+<!-- ══════════════════════════════════════════════
+     SCRIPT
+══════════════════════════════════════════════ -->
+<script>
+// ── STORAGE ──────────────────────────────────────────────────────────────────
+const S = {
+  get: k => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } },
+  set: (k,v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} },
+};
+const tk = () => { const d=new Date(); return `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`; };
+const fmtFull = (d=new Date()) => d.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});
+const fmtShort = (d=new Date()) => d.toLocaleDateString('en-US',{month:'short',day:'numeric'});
+const fmtMoney = n => new Intl.NumberFormat('id-ID',{style:'currency',currency:'IDR',maximumFractionDigits:0}).format(n);
+
+// ── FLASH ─────────────────────────────────────────────────────────────────────
+let flashT;
+function flash(msg) {
+  const el = document.getElementById('flash');
+  el.textContent = msg; el.style.display = 'block';
+  clearTimeout(flashT);
+  flashT = setTimeout(() => el.style.display = 'none', 1800);
+}
+
+// ── NAV ───────────────────────────────────────────────────────────────────────
+const PAGES = ['home','tasks','ideas','journal','session','money'];
+function go(id) {
+  PAGES.forEach(p => {
+    document.getElementById('p-'+p).classList.toggle('on', p===id);
+    document.getElementById('nav-'+p).classList.toggle('on', p===id);
+  });
+  if (id==='home') renderHome();
+  if (id==='tasks') renderTasks();
+  if (id==='ideas') renderIdeas();
+  if (id==='journal') renderJournal();
+  if (id==='session') initSession();
+  if (id==='money') renderMoney();
+}
+
+// ── MOOD DATA ─────────────────────────────────────────────────────────────────
+const MOODS = [
+  {e:'🔥',l:'Hyperfocus mode'},
+  {e:'😤',l:'Ready to work'},
+  {e:'😐',l:'Neutral'},
+  {e:'😴',l:'Low energy'},
+  {e:'🌀',l:'Scattered'},
+];
+
+// ── HOME ──────────────────────────────────────────────────────────────────────
+document.getElementById('home-date').textContent = fmtFull();
+
+document.querySelectorAll('#mood-row .mood-btn').forEach(b => {
+  b.addEventListener('click', () => {
+    const i = parseInt(b.dataset.i);
+    S.set('mood-'+tk(), i);
+    renderMoodHome(i);
+    flash('energy logged ✓');
+  });
+});
+
+function renderMoodHome(m) {
+  document.querySelectorAll('#mood-row .mood-btn').forEach(b => b.classList.toggle('on', parseInt(b.dataset.i)===m));
+  document.getElementById('mood-lbl').textContent = m!=null ? MOODS[m]?.l : '';
+}
+
+let qcType = 'task';
+function setQC(t) {
+  qcType = t;
+  ['task','idea','note'].forEach(x => {
+    const el = document.getElementById('qc-'+x);
+    const isT = x==='task', isI = x==='idea', isN = x==='note';
+    el.style.borderColor = x===t ? 'var(--accent)' : '';
+    el.style.color = x===t ? 'var(--accent)' : '';
+  });
+}
+document.getElementById('qc-in').addEventListener('keydown', e => { if(e.key==='Enter') quickCapture(); });
+
+function quickCapture() {
+  const v = document.getElementById('qc-in').value.trim();
+  if (!v) return;
+  if (qcType==='task') {
+    const ts = getTasks(); ts.push({id:Date.now(),text:v,p:'m',done:false});
+    S.set('tasks-'+tk(),ts); flash('task added ✓');
+  } else if (qcType==='idea') {
+    const is = S.get('ideas')||[];
+    is.unshift({id:Date.now(),text:v,tag:'random',date:fmtShort()});
+    S.set('ideas',is); flash('idea saved ✓');
+  } else {
+    const js = S.get('journals')||[];
+    js.unshift({id:Date.now(),text:v,date:fmtFull()});
+    S.set('journals',js); flash('note saved ✓');
+  }
+  document.getElementById('qc-in').value='';
+  renderHome();
+}
+
+function renderHome() {
+  document.getElementById('home-date').textContent = fmtFull();
+  const m = S.get('mood-'+tk());
+  renderMoodHome(m);
+  const ts = getTasks();
+  const done = ts.filter(t=>t.done).length;
+  const pct = ts.length ? Math.round(done/ts.length*100) : 0;
+  document.getElementById('snap-t').textContent = ts.length ? `${done}/${ts.length} (${pct}%)` : '—';
+  document.getElementById('snap-bar').style.width = pct+'%';
+  document.getElementById('snap-bar').classList.toggle('done', pct===100);
+  document.getElementById('snap-i').textContent = (S.get('ideas')||[]).length;
+  document.getElementById('snap-j').textContent = (S.get('journals')||[]).length;
+}
+
+// ── TASKS ─────────────────────────────────────────────────────────────────────
+const PC = {h:{c:'var(--danger)',l:'urgent'},m:{c:'var(--accent)',l:'normal'},l:{c:'var(--green)',l:'low key'}};
+let curTP = 'm';
+
+function setTP(p) {
+  curTP = p;
+  ['h','m','l'].forEach(x => {
+    document.getElementById('tp-'+x).style.borderColor = x===p ? PC[x].c : '';
+    document.getElementById('tp-'+x).style.color = x===p ? PC[x].c : '';
+  });
+}
+
+// getAllTasks merges today's tasks with undone tasks from previous days
+function getAllTasks() {
+  const today = tk();
+  const todayTs = S.get('tasks-'+today)||[];
+
+  // collect undone tasks from past 14 days
+  const carried = [];
+  const todayIds = new Set(todayTs.map(t=>t.id));
+  for (let i=1; i<=14; i++) {
+    const d = new Date(); d.setDate(d.getDate()-i);
+    const k = `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`;
+    const old = S.get('tasks-'+k)||[];
+    old.forEach(t => {
+      if (!t.done && !todayIds.has(t.id)) {
+        carried.push({...t, carried: true, originDate: t.addedDate||fmtShort(d)});
+        todayIds.add(t.id);
+      }
+    });
+  }
+  return [...todayTs, ...carried];
+}
+
+function getTasks() { return S.get('tasks-'+tk())||[]; }
+function saveTasks(ts) { S.set('tasks-'+tk(),ts); }
+
+function addTask() {
+  const v = document.getElementById('t-in').value.trim();
+  if (!v) return;
+  const ts = getTasks();
+  ts.push({id:Date.now(), text:v, p:curTP, done:false, addedDate:fmtShort()});
+  saveTasks(ts); document.getElementById('t-in').value='';
+  renderTasks(); flash('task added ✓');
+}
+document.getElementById('t-in').addEventListener('keydown', e => { if(e.key==='Enter') addTask(); });
+
+function toggleTask(id) {
+  // check today first, then past days
+  const today = tk();
+  let found = false;
+  const todayTs = S.get('tasks-'+today)||[];
+  const updated = todayTs.map(t => { if(t.id===id){found=true;return{...t,done:!t.done};} return t; });
+  if (found) { S.set('tasks-'+today, updated); renderTasks(); return; }
+
+  // search past 14 days
+  for (let i=1; i<=14; i++) {
+    const d = new Date(); d.setDate(d.getDate()-i);
+    const k = `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`;
+    const old = S.get('tasks-'+k)||[];
+    const u = old.map(t => t.id===id ? {...t,done:!t.done} : t);
+    if (u.some((t,idx) => t.id===id && old[idx].done !== t.done)) {
+      S.set('tasks-'+k, u); renderTasks(); return;
+    }
+  }
+}
+
+function delTask(id) {
+  // delete from today or past
+  const today = tk();
+  const todayTs = S.get('tasks-'+today)||[];
+  if (todayTs.some(t=>t.id===id)) { S.set('tasks-'+today, todayTs.filter(t=>t.id!==id)); renderTasks(); return; }
+  for (let i=1; i<=14; i++) {
+    const d = new Date(); d.setDate(d.getDate()-i);
+    const k = `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`;
+    const old = S.get('tasks-'+k)||[];
+    if (old.some(t=>t.id===id)) { S.set('tasks-'+k, old.filter(t=>t.id!==id)); renderTasks(); return; }
+  }
+}
+
+function clearDone() { saveTasks(getTasks().filter(t=>!t.done)); renderTasks(); }
+
+let overdueExpanded = false;
+
+function taskHTML(t, isOverdue) {
+  const borderColor = isOverdue ? (t.p==='h' ? 'var(--danger)' : 'var(--orange)') : `var(--${t.p==='h'?'danger':t.p==='m'?'accent':'green'})`;
+  const sublabel = isOverdue ? `↑ from ${t.originDate}` : t.addedDate ? `added ${t.addedDate}` : '';
+  const subcolor = isOverdue ? (t.p==='h' ? 'var(--danger)' : 'var(--orange)') : 'var(--muted)';
+  return `
+    <div class="task ${t.done?'done':''}" style="border-left:3px solid ${t.done?'var(--faint)':borderColor};${isOverdue&&!t.done?'opacity:0.9':''}">
+      <div class="check ${t.done?'on':''}" onclick="toggleTask(${t.id})">${t.done?'✓':''}</div>
+      <div style="flex:1;min-width:0">
+        <div style="font-size:13px;line-height:1.4;text-decoration:${t.done?'line-through':'none'};color:${t.done?'var(--muted)':'var(--text)'}">${t.text}</div>
+        ${sublabel ? `<div style="font-size:9px;color:${subcolor};margin-top:3px;letter-spacing:1px">${sublabel}</div>` : ''}
+      </div>
+      <span style="font-size:9px;color:${t.done?'var(--faint)':PC[t.p].c};letter-spacing:1px;flex-shrink:0">${t.done?'':PC[t.p].l}</span>
+      <button class="btn btn-ghost" onclick="delTask(${t.id})" style="padding:0;font-size:16px">×</button>
+    </div>`;
+}
+
+function sectionHeader(label, count, color, extra='') {
+  return `<div style="display:flex;align-items:center;gap:8px;margin:16px 0 8px">
+    <span style="font-size:9px;letter-spacing:2px;text-transform:uppercase;color:${color}">${label}</span>
+    <span style="font-size:9px;color:var(--faint);background:var(--s2);padding:1px 7px;border-radius:99px">${count}</span>
+    ${extra}
+    <div style="flex:1;height:1px;background:var(--border)"></div>
+  </div>`;
+}
+
+function renderTasks() {
+  const ts = getAllTasks();
+  const ord = {h:0,m:1,l:2};
+
+  // split into buckets
+  const overdueUrgent  = ts.filter(t => !t.done && t.carried && t.p==='h');
+  const overdueOther   = ts.filter(t => !t.done && t.carried && t.p!=='h');
+  const todayActive    = ts.filter(t => !t.done && !t.carried).sort((a,b)=>ord[a.p]-ord[b.p]);
+  const doneTasks      = ts.filter(t => t.done);
+
+  const done = doneTasks.length;
+  const total = ts.length;
+  const pct = total ? Math.round(done/total*100) : 0;
+  const overdueCount = overdueUrgent.length + overdueOther.length;
+
+  document.getElementById('t-progress').style.display = total ? 'block' : 'none';
+  document.getElementById('t-prog-txt').textContent = `${done} of ${total} done${overdueCount ? ` · ${overdueCount} overdue` : ''}`;
+  document.getElementById('t-prog-pct').textContent = pct+'%';
+  document.getElementById('t-bar').style.width = pct+'%';
+  document.getElementById('t-bar').classList.toggle('done', pct===100);
+  document.getElementById('t-empty').style.display = !total ? 'block' : 'none';
+  document.getElementById('t-clear').style.display = doneTasks.length ? 'block' : 'none';
+
+  let html = '';
+
+  // 1. overdue urgent — always visible, most prominent
+  if (overdueUrgent.length) {
+    html += sectionHeader('🔴 overdue · urgent', overdueUrgent.length, 'var(--danger)');
+    html += overdueUrgent.map(t => taskHTML(t, true)).join('');
+  }
+
+  // 2. today's tasks
+  if (todayActive.length) {
+    html += sectionHeader('today', todayActive.length, 'var(--sub)');
+    html += todayActive.map(t => taskHTML(t, false)).join('');
+  }
+
+  // 3. overdue non-urgent — collapsed by default
+  if (overdueOther.length) {
+    const toggleBtn = `<button onclick="overdueExpanded=!overdueExpanded;renderTasks()" style="background:none;border:none;color:var(--muted);font-family:var(--mono);font-size:9px;letter-spacing:1px;cursor:pointer;flex-shrink:0">
+      ${overdueExpanded ? 'collapse ↑' : 'show ↓'}
+    </button>`;
+    html += sectionHeader('⏳ overdue · other', overdueOther.length, 'var(--orange)', toggleBtn);
+    if (overdueExpanded) {
+      html += overdueOther.sort((a,b)=>ord[a.p]-ord[b.p]).map(t => taskHTML(t, true)).join('');
+    }
+  }
+
+  // 4. done — collapsed, at bottom
+  if (doneTasks.length) {
+    html += `<div style="margin-top:16px">
+      <button onclick="this.nextElementSibling.style.display=this.nextElementSibling.style.display==='none'?'block':'none';this.textContent=this.textContent.includes('show')?'hide completed ↑':'show completed (${doneTasks.length}) ↓'"
+        style="background:none;border:none;color:var(--faint);font-family:var(--mono);font-size:9px;letter-spacing:1px;cursor:pointer;text-transform:uppercase">
+        show completed (${doneTasks.length}) ↓
+      </button>
+      <div style="display:none;margin-top:8px">
+        ${doneTasks.map(t => taskHTML(t, false)).join('')}
+      </div>
+    </div>`;
+  }
+
+  document.getElementById('t-list').innerHTML = html || '';
+}
+
+// ── IDEAS ─────────────────────────────────────────────────────────────────────
+const ITAGS = {copy:'t-copy',visual:'t-visual',strategy:'t-strategy',social:'t-social',random:'t-random'};
+let curIT = 'copy', curIF = 'all';
+
+function setIT(t) {
+  curIT = t;
+  Object.keys(ITAGS).forEach(k => {
+    const el = document.getElementById('it-'+k);
+    el.style.outline = k===t ? '1px solid var(--accent)' : 'none';
+  });
+}
+function setIF(f) {
+  curIF = f;
+  ['all','copy','visual','strategy','social','random'].forEach(k => {
+    const el = document.getElementById('if-'+k);
+    el.style.borderColor = k===f ? 'var(--accent)' : '';
+    el.style.color = k===f ? 'var(--accent)' : '';
+  });
+  renderIdeas();
+}
+
+function addIdea() {
+  const v = document.getElementById('i-in').value.trim();
+  if (!v) return;
+  const is = S.get('ideas')||[];
+  is.unshift({id:Date.now(),text:v,tag:curIT,date:fmtShort()});
+  S.set('ideas',is); document.getElementById('i-in').value='';
+  renderIdeas(); flash('idea saved ✓');
+}
+
+function delIdea(id) { S.set('ideas',(S.get('ideas')||[]).filter(i=>i.id!==id)); renderIdeas(); }
+
+function renderIdeas() {
+  const all = S.get('ideas')||[];
+  const list = curIF==='all' ? all : all.filter(i=>i.tag===curIF);
+  document.getElementById('i-empty').style.display = !list.length ? 'block' : 'none';
+  document.getElementById('i-list').innerHTML = list.map(i => `
+    <div class="card" style="margin-bottom:8px;padding:14px 16px;position:relative">
+      <span class="tag ${ITAGS[i.tag]||'t-random'}">${i.tag}</span>
+      <span style="position:absolute;top:14px;right:14px;font-size:10px;color:var(--muted)">${i.date}</span>
+      <div style="font-size:13px;line-height:1.7;margin-top:2px">${i.text}</div>
+      <button class="btn btn-ghost btn-xs mt8" onclick="delIdea(${i.id})" style="color:var(--faint)">remove</button>
+    </div>
+  `).join('');
+}
+
+// ── JOURNAL ───────────────────────────────────────────────────────────────────
+function saveJournal() {
+  const v = document.getElementById('j-in').value.trim();
+  if (!v) return;
+  const js = S.get('journals')||[];
+  js.unshift({id:Date.now(),text:v,date:fmtFull()});
+  S.set('journals',js); document.getElementById('j-in').value='';
+  renderJournal(); flash('saved ✓');
+}
+function delJournal(id) { S.set('journals',(S.get('journals')||[]).filter(j=>j.id!==id)); renderJournal(); }
+function renderJournal() {
+  const js = S.get('journals')||[];
+  document.getElementById('j-empty').style.display = !js.length?'block':'none';
+  document.getElementById('j-list').innerHTML = js.map(j=>`
+    <div class="j-entry">
+      <div class="j-date">${j.date}</div>
+      <div style="font-size:13px;line-height:1.9;white-space:pre-wrap">${j.text}</div>
+      <button class="btn btn-ghost btn-xs mt8" onclick="delJournal(${j.id})" style="color:var(--faint)">remove</button>
+    </div>
+  `).join('');
+}
+
+// ── SESSION ───────────────────────────────────────────────────────────────────
+// research-backed: creative strategist spark prompts across disciplines
+const SPARKS = {
+  copy: [
+    "Write 3 different hooks for the same message: one using fear, one aspiration, one pure curiosity.",
+    "What's the one thing your target audience believes that your brand can gently challenge?",
+    "Rewrite a boring product description as if you're texting a friend who'd actually love it.",
+    "Find the unexpected emotion in a category that usually plays it safe.",
+    "What would this brand say if it only had 5 words and a billboard?",
+    "Write the tagline competitors wish they'd thought of first.",
+  ],
+  social: [
+    "What's one platform your brand underuses? What would truly native content look like there?",
+    "Design a 3-part content series from a single brand insight.",
+    "What would make someone save this post? Build backwards from that.",
+    "Write a UGC prompt so natural that people do it without realizing it's a brief.",
+    "Find the cultural tension your brand sits inside. How do you say something true about it?",
+    "What's the most honest thing your brand could post this week?",
+  ],
+  visual: [
+    "Pick 3 visual references that contradict each other — what's worth keeping from each?",
+    "If this brand was a texture, what would it feel like? Start building from that.",
+    "Write a 5-word art direction brief for this campaign.",
+    "What visual element have none of your competitors used yet?",
+    "How does this campaign look different on OOH vs Instagram vs TikTok? Should it?",
+    "Design something that communicates the whole idea without a single word.",
+  ],
+  strategy: [
+    "What does everyone in this industry assume is true that might not be?",
+    "Find the tension between what your audience wants and what they actually need.",
+    "Write a campaign brief: problem → insight → idea → execution.",
+    "If budget was cut by 80%, which part of this idea survives? That's the real idea.",
+    "Who is the most unexpected but highest-potential audience for this brand?",
+    "What's the one thing this brand could own that nobody else has claimed yet?",
+  ],
+};
+const ALL_SPARKS = Object.values(SPARKS).flat();
+const CHECKINS = [
+  "Halfway there — still connected to the spark, or has your brain gone somewhere more interesting?",
+  "13 minutes in. Anything worth capturing before we continue?",
+  "Quick check-in — are you flowing or stuck? (Either is fine.)",
+  "You've been at it for a while. Notice anything you want to hold onto?",
+];
+const CLOSINGS = [
+  "25 minutes of presence. For an ADHD brain, that's not nothing — that's actually a lot.",
+  "You showed up. Whatever came out of it, the act of starting is the hardest part, and you did it.",
+  "Creative blocks are weather, not identity. Today you proved that.",
+  "One focused session is how campaigns start. You did the thing.",
+];
+const AFFIRMATIONS = [
+  "ADHD brains aren't broken — they're wired for creative leaps. You just need the right conditions.",
+  "Showing up inconsistently is still showing up.",
+  "The ACD role is about vision, not volume. Trust your instincts.",
+  "Strategists don't need to produce every day. They need to think well. You're thinking.",
+];
+
+let bdSC='all', bdSpark='', bdGoal='', bdSecs=25*60, bdTimer=null, bdSecsRef={v:25*60}, bdCheckinShown=false;
+const CIRC=364.4;
+
+function setSC(c) {
+  bdSC=c;
+  ['all','copy','social','visual','strategy'].forEach(k=>{
+    const el=document.getElementById('sc-'+k);
+    el.style.borderColor = k===c?'var(--accent)':'';
+    el.style.color = k===c?'var(--accent)':'';
+  });
+  newSpark();
+}
+
+function newSpark() {
+  const pool = bdSC==='all' ? ALL_SPARKS : (SPARKS[bdSC]||ALL_SPARKS);
+  bdSpark = pool[Math.floor(Math.random()*pool.length)];
+  document.getElementById('bd-spark').textContent = '"'+bdSpark+'"';
+}
+
+function initSession() {
+  if (!bdSpark) newSpark();
+}
+
+function bdStart() {
+  bdGoal = document.getElementById('bd-goal').value.trim();
+  document.getElementById('bd-idle').style.display='none';
+  document.getElementById('bd-run').style.display='block';
+  document.getElementById('bd-done').style.display='none';
+  document.getElementById('bd-run-spark').textContent = '"'+bdSpark+'"';
+
+  if (bdGoal) {
+    document.getElementById('bd-run-goal').style.display='block';
+    document.getElementById('bd-goal-show').textContent = bdGoal;
+  } else {
+    document.getElementById('bd-run-goal').style.display='none';
+  }
+  document.getElementById('bd-checkin').style.display='none';
+
+  bdSecs=25*60; bdSecsRef.v=25*60; bdCheckinShown=false;
+  updateTimer();
+  clearInterval(bdTimer);
+  bdTimer = setInterval(()=>{
+    bdSecsRef.v--;
+    bdSecs=bdSecsRef.v;
+    updateTimer();
+    if (bdSecsRef.v===12*60 && !bdCheckinShown) {
+      bdCheckinShown=true;
+      clearInterval(bdTimer);
+      showCheckin();
+    }
+    if (bdSecsRef.v<=0) { clearInterval(bdTimer); bdEnd(); }
+  },1000);
+}
+
+function updateTimer() {
+  const m=Math.floor(bdSecs/60).toString().padStart(2,'0');
+  const s=(bdSecs%60).toString().padStart(2,'0');
+  document.getElementById('t-num').textContent=`${m}:${s}`;
+  const elapsed=25*60-bdSecs;
+  const offset = CIRC - (elapsed/(25*60))*CIRC;
+  document.getElementById('t-arc').style.strokeDashoffset=offset;
+}
+
+function showCheckin() {
+  const msg=CHECKINS[Math.floor(Math.random()*CHECKINS.length)];
+  document.getElementById('bd-cin-msg').textContent=msg;
+  document.getElementById('bd-checkin').style.display='block';
+  document.getElementById('bd-checkin').scrollIntoView({behavior:'smooth'});
+}
+
+function bdResume() {
+  document.getElementById('bd-checkin').style.display='none';
+  bdTimer = setInterval(()=>{
+    bdSecsRef.v--;
+    bdSecs=bdSecsRef.v;
+    updateTimer();
+    if (bdSecsRef.v<=0) { clearInterval(bdTimer); bdEnd(); }
+  },1000);
+}
+
+function bdEnd() {
+  clearInterval(bdTimer);
+  document.getElementById('bd-run').style.display='none';
+  document.getElementById('bd-done').style.display='block';
+  document.getElementById('bd-close').textContent='"'+CLOSINGS[Math.floor(Math.random()*CLOSINGS.length)]+'"';
+  document.getElementById('bd-affm').textContent=AFFIRMATIONS[Math.floor(Math.random()*AFFIRMATIONS.length)];
+}
+
+function saveBDCapture() {
+  const v=document.getElementById('bd-capture').value.trim();
+  if (!v) return;
+  const is=S.get('ideas')||[];
+  is.unshift({id:Date.now(),text:v,tag:'random',date:fmtShort()});
+  S.set('ideas',is);
+  document.getElementById('bd-capture').value='';
+  flash('saved to ideas ✓');
+}
+
+function bdReset() {
+  clearInterval(bdTimer);
+  bdSecs=25*60; bdSecsRef.v=25*60; bdCheckinShown=false; bdGoal='';
+  document.getElementById('bd-idle').style.display='block';
+  document.getElementById('bd-run').style.display='none';
+  document.getElementById('bd-done').style.display='none';
+  document.getElementById('bd-goal').value='';
+  newSpark();
+}
+
+// ── MONEY ─────────────────────────────────────────────────────────────────────
+const CATS=['food','transport','shopping','entertainment','work','other'];
+const CATC={food:'#f4a261',transport:'#6ee7b7',shopping:'#f87171',entertainment:'#a78bfa',work:'#7dd4c0',other:'#9090b8'};
+let curCat='food', curMI=2, curMV='log', bEditing=false;
+
+// build cat buttons
+const mcRow=document.getElementById('m-cats');
+CATS.forEach(c=>{
+  const b=document.createElement('button');
+  b.className='btn btn-xs'; b.id='mc-'+c; b.textContent=c;
+  b.style.borderColor=c==='food'?CATC[c]:'';
+  b.style.color=c==='food'?CATC[c]:'';
+  b.onclick=()=>{
+    curCat=c;
+    CATS.forEach(x=>{
+      document.getElementById('mc-'+x).style.borderColor=x===c?CATC[x]:'';
+      document.getElementById('mc-'+x).style.color=x===c?CATC[x]:'';
+    });
+  };
+  mcRow.appendChild(b);
+});
+
+// money mood buttons
+document.querySelectorAll('[data-mi]').forEach(b=>{
+  b.addEventListener('click',()=>{
+    curMI=parseInt(b.dataset.mi);
+    document.querySelectorAll('[data-mi]').forEach(x=>{
+      x.style.borderColor=parseInt(x.dataset.mi)===curMI?'var(--accent)':'transparent';
+    });
+  });
+});
+
+function setMV(v) {
+  curMV=v;
+  ['log','budget','pattern'].forEach(x=>{
+    document.getElementById('mv-'+x+'-v').style.display=x===v?'block':'none';
+    const btn=document.getElementById('mv-'+x);
+    btn.style.background=x===v?'var(--s2)':'transparent';
+    btn.style.color=x===v?'var(--text)':'var(--muted)';
+  });
+  if(v==='budget') renderBudget();
+  if(v==='pattern') renderPattern();
+}
+
+function addSpend() {
+  const amt=parseInt(document.getElementById('m-amt').value.replace(/\D/g,''));
+  if(!amt) return;
+  const note=document.getElementById('m-note').value.trim();
+  const es=S.get('money')||[];
+  es.unshift({id:Date.now(),amt,cat:curCat,note,mood:curMI,date:fmtShort(),ts:Date.now()});
+  S.set('money',es);
+  document.getElementById('m-amt').value='';
+  document.getElementById('m-note').value='';
+  renderMoneyLog(); flash('logged ✓');
+}
+
+function delSpend(id) { S.set('money',(S.get('money')||[]).filter(e=>e.id!==id)); renderMoneyLog(); }
+
+function getThisMonth() {
+  const n=new Date();
+  return (S.get('money')||[]).filter(e=>{const d=new Date(e.ts);return d.getMonth()===n.getMonth()&&d.getFullYear()===n.getFullYear();});
+}
+
+function renderMoneyLog() {
+  const es=S.get('money')||[];
+  const total=getThisMonth().reduce((s,e)=>s+e.amt,0);
+  document.getElementById('m-total').textContent=fmtMoney(total);
+  document.getElementById('m-empty').style.display=!es.length?'block':'none';
+  document.getElementById('m-list').innerHTML=es.slice(0,25).map(e=>`
+    <div class="spend" style="border-left-color:${CATC[e.cat]||'var(--faint)'}">
+      <span style="font-size:16px">${MOODS[e.mood]?.e||'😐'}</span>
+      <div style="flex:1">
+        <div style="font-size:13px;font-weight:500">${fmtMoney(e.amt)}</div>
+        <div style="font-size:10px;color:var(--muted)">${e.cat}${e.note?' · '+e.note:''} · ${e.date}</div>
+      </div>
+      <button class="btn btn-ghost" onclick="delSpend(${e.id})" style="padding:0;font-size:16px">×</button>
+    </div>
+  `).join('');
+}
+
+function renderBudget() {
+  const budget=S.get('budget')||{};
+  const month=getThisMonth();
+  const byCat={};
+  CATS.forEach(c=>byCat[c]=month.filter(e=>e.cat===c).reduce((s,e)=>s+e.amt,0));
+
+  document.getElementById('b-cats').innerHTML=CATS.map(c=>{
+    const spent=byCat[c]||0, lim=budget[c]||0;
+    const pct=lim?Math.min(spent/lim*100,100):0;
+    const over=lim&&spent>lim;
+    return `
+      <div style="margin-bottom:14px">
+        <div class="row between small mb4">
+          <span style="color:${CATC[c]}">${c}</span>
+          <span style="color:${over?'var(--danger)':'var(--muted)'}">${fmtMoney(spent)}${lim?' / '+fmtMoney(lim):''}</span>
+        </div>
+        ${bEditing
+          ? `<input class="b-inp" data-cat="${c}" value="${lim||''}" placeholder="monthly limit (optional)" style="font-size:11px;padding:6px 10px">`
+          : lim ? `<div class="bar"><div class="bar-fill${over?' ':''}style="width:${pct}%;background:${over?'var(--danger)':CATC[c]}"></div></div>` : `<div class="bar"></div>`}
+      </div>`;
+  }).join('');
+}
+
+function toggleBEdit() {
+  bEditing=!bEditing;
+  document.getElementById('b-edit-btn').textContent=bEditing?'cancel':'edit';
+  document.getElementById('b-save-btn').style.display=bEditing?'block':'none';
+  renderBudget();
+}
+
+function saveBudget() {
+  const budget={};
+  document.querySelectorAll('.b-inp').forEach(el=>{
+    const n=parseInt(el.value.replace(/\D/g,''));
+    if(n) budget[el.dataset.cat]=n;
+  });
+  S.set('budget',budget);
+  bEditing=false;
+  document.getElementById('b-edit-btn').textContent='edit';
+  document.getElementById('b-save-btn').style.display='none';
+  renderBudget(); flash('budget saved ✓');
+}
+
+function renderPattern() {
+  const es=S.get('money')||[];
+  const total=es.reduce((s,e)=>s+e.amt,0);
+  const moodSpend=MOODS.map((m,i)=>({
+    ...m, total:es.filter(e=>e.mood===i).reduce((s,e)=>s+e.amt,0),
+    count:es.filter(e=>e.mood===i).length
+  }));
+  const maxMS=Math.max(...moodSpend.map(m=>m.total),1);
+
+  document.getElementById('p-mood-chart').innerHTML=moodSpend.map(m=>`
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px">
+      <span style="font-size:20px;width:28px">${m.e}</span>
+      <div style="flex:1">
+        <div class="row between small mb4">
+          <span>${m.l}</span>
+          <span class="muted">${m.count}x · ${fmtMoney(m.total)}</span>
+        </div>
+        <div class="bar"><div class="bar-fill" style="width:${Math.round(m.total/maxMS*100)}%"></div></div>
+      </div>
+    </div>
+  `).join('');
+
+  const month=getThisMonth();
+  const byCat={};
+  CATS.forEach(c=>byCat[c]=month.filter(e=>e.cat===c).reduce((s,e)=>s+e.amt,0));
+  document.getElementById('p-cat-chart').innerHTML=CATS.map(c=>`
+    <div class="row between small" style="margin-bottom:8px;color:${byCat[c]?'var(--text)':'var(--muted)'}">
+      <span style="color:${CATC[c]}">${c}</span>
+      <span>${byCat[c]?fmtMoney(byCat[c]):'—'}</span>
+    </div>
+  `).join('');
+}
+
+function renderMoney() {
+  setMV(curMV);
+  renderMoneyLog();
+}
+
+// ── MORNING RITUAL ───────────────────────────────────────────────────────────
+const DAYS = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+
+function checkMorningRitual() {
+  const now = new Date();
+  const h = now.getHours();
+  const lastMR = S.get('last-mr');
+  const todayStr = tk();
+
+  // show if: it's morning (5am-11am), and hasn't been done today
+  if (h >= 5 && h < 11 && lastMR !== todayStr) {
+    const d = new Date();
+    document.getElementById('mr-date').textContent = `${DAYS[d.getDay()]}, ${MONTHS[d.getMonth()]} ${d.getDate()}`;
+    document.getElementById('morning-overlay').classList.remove('hidden');
+  }
+
+  // restore intention bar if set today
+  const intent = S.get('intention-'+todayStr);
+  if (intent) showIntentionBar(intent);
+}
+
+let mrMood = null;
+
+document.querySelectorAll('#mr-mood-row .mood-btn').forEach(b => {
+  b.addEventListener('click', () => {
+    mrMood = parseInt(b.dataset.mi);
+    document.querySelectorAll('#mr-mood-row .mood-btn').forEach(x =>
+      x.classList.toggle('on', parseInt(x.dataset.mi) === mrMood)
+    );
+    document.getElementById('mr-mood-lbl').textContent = MOODS[mrMood]?.l || '';
+  });
+});
+
+function mrNext() {
+  // save mood if selected
+  if (mrMood !== null) {
+    S.set('mood-'+tk(), mrMood);
+  }
+  // save feeling
+  const feel = document.getElementById('mr-feel').value.trim();
+  if (feel) S.set('mr-feel-'+tk(), feel);
+
+  document.getElementById('mr-step1').style.display = 'none';
+  document.getElementById('mr-step2').style.display = 'block';
+}
+
+function mrDone() {
+  const one = document.getElementById('mr-one').value.trim();
+  if (one) {
+    // save as top priority task
+    const ts = getTasks();
+    ts.unshift({id: Date.now(), text: one, p: 'h', done: false, pinned: true});
+    saveTasks(ts);
+    // save as intention
+    S.set('intention-'+tk(), one);
+    showIntentionBar(one);
+  }
+  S.set('last-mr', tk());
+  document.getElementById('morning-overlay').classList.add('hidden');
+  renderHome();
+  renderTasks();
+  flash('morning ritual done ✓');
+}
+
+function mrSkip() {
+  S.set('last-mr', tk());
+  document.getElementById('morning-overlay').classList.add('hidden');
+}
+
+// ── INTENTION BAR ─────────────────────────────────────────────────────────────
+function showIntentionBar(text) {
+  document.getElementById('intention-txt').innerHTML =
+    `today's intention: <span>${text}</span>`;
+  document.getElementById('intention-bar').classList.add('on');
+  // push pages down
+  document.querySelectorAll('.page').forEach(p => p.style.paddingTop = '48px');
+}
+
+function dismissIntention() {
+  document.getElementById('intention-bar').classList.remove('on');
+  document.querySelectorAll('.page').forEach(p => p.style.paddingTop = '');
+}
+
+function updateIntention() {
+  const val = prompt('What are you here to do right now?');
+  if (val && val.trim()) {
+    S.set('intention-'+tk(), val.trim());
+    showIntentionBar(val.trim());
+    flash('intention updated ✓');
+  }
+}
+
+// ── INIT ──────────────────────────────────────────────────────────────────────
+renderHome();
+setQC('task'); setTP('m'); setIT('copy'); setIF('all');
+
+// set initial money mood highlight
+document.querySelectorAll('[data-mi]').forEach(b=>{
+  if(parseInt(b.dataset.mi)===curMI) b.style.borderColor='var(--accent)';
+});
+
+// check morning ritual on load
+checkMorningRitual();
+</script>
+</body>
+</html>
